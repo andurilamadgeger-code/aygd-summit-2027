@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const apiBaseUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:8080';
+---
+
+<BaseLayout title="Admin CMS — AYGD Summit 2027">
+  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div class="mb-8 flex items-center justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson dark:text-gold">Headless CMS</span>
+        <h1 class="mt-1 font-serif text-3xl font-bold">Editor Konten AYGD Summit 2027</h1>
+      </div>
+      <a href="/" class="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-crimson dark:border-cream/20">
+        ← Lihat Website
+      </a>
+    </div>
+
+    <form id="cms-form" data-api-base={apiBaseUrl} class="space-y-6 rounded-2xl border border-crimson/15 bg-white p-6 shadow-sm dark:border-gold/15 dark:bg-[#1a1312]">
+      <div>
+        <label for="cms-token" class="block text-xs font-bold uppercase tracking-wider">Admin Token (Bearer) *</label>
+        <input
+          id="cms-token"
+          type="password"
+          required
+          placeholder="Masukkan CMS_ADMIN_TOKEN (default: aygd-admin-2027)"
+          class="mt-1.5 w-full rounded-xl border border-ink/20 bg-transparent px-3.5 py-2.5 text-sm focus:border-crimson focus:outline-none dark:border-cream/20"
+        />
+      </div>
+
+      <fieldset class="space-y-4 border-t border-ink/10 pt-5 dark:border-cream/10">
+        <legend class="font-serif text-xl font-bold text-crimson dark:text-gold">1. Hero &amp; Countdown</legend>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="hero-dates" class="block text-xs font-semibold uppercase">Tanggal Acara</label>
+            <input id="hero-dates" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+          </div>
+          <div>
+            <label for="hero-location" class="block text-xs font-semibold uppercase">Lokasi</label>
+            <input id="hero-location" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+          </div>
+        </div>
+        <div>
+          <label for="hero-title" class="block text-xs font-semibold uppercase">Judul Utama</label>
+          <input id="hero-title" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+        </div>
+        <div>
+          <label for="hero-desc" class="block text-xs font-semibold uppercase">Deskripsi Hero</label>
+          <textarea id="hero-desc" rows="3" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20"></textarea>
+        </div>
+        <div>
+          <label for="hero-target" class="block text-xs font-semibold uppercase">Target Countdown (ISO 8601)</label>
+          <input id="hero-target" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-4 border-t border-ink/10 pt-5 dark:border-cream/10">
+        <legend class="font-serif text-xl font-bold text-crimson dark:text-gold">2. Tentang Summit</legend>
+        <div>
+          <label for="about-title" class="block text-xs font-semibold uppercase">Judul Bagian Tentang</label>
+          <input id="about-title" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+        </div>
+        <div>
+          <label for="about-desc" class="block text-xs font-semibold uppercase">Deskripsi Latar Belakang</label>
+          <textarea id="about-desc" rows="3" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-4 border-t border-ink/10 pt-5 dark:border-cream/10">
+        <legend class="font-serif text-xl font-bold text-crimson dark:text-gold">3. Kontak Resmi</legend>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label for="contact-sec" class="block text-xs font-semibold uppercase">Email Sekretariat</label>
+            <input id="contact-sec" type="email" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+          </div>
+          <div>
+            <label for="contact-part" class="block text-xs font-semibold uppercase">Email Kemitraan</label>
+            <input id="contact-part" type="email" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+          </div>
+          <div>
+            <label for="contact-venue" class="block text-xs font-semibold uppercase">Lokasi Venue</label>
+            <input id="contact-venue" type="text" required class="mt-1 w-full rounded-xl border border-ink/20 bg-transparent px-3 py-2 text-sm dark:border-cream/20" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="flex items-center gap-4 pt-2">
+        <button type="submit" class="rounded-xl bg-crimson px-6 py-3 text-sm font-bold text-cream hover:bg-crimson-dark">
+          Simpan Perubahan CMS
+        </button>
+        <p id="cms-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
+      </div>
+    </form>
+  </main>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('cms-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('cms-status');
+  const apiBase = form?.getAttribute('data-api-base') || 'http://localhost:8080';
+  let currentStats: Array<{ value: string; label: string }> = [];
+
+  async function loadCMS() {
+    try {
+      const res = await fetch(`${apiBase}/api/v1/cms/content`);
+      if (!res.ok) return;
+      const data = await res.json();
+      currentStats = data.stats || [];
+      (document.getElementById('hero-dates') as HTMLInputElement).value = data.hero?.dates || '';
+      (document.getElementById('hero-location') as HTMLInputElement).value = data.hero?.location || '';
+      (document.getElementById('hero-title') as HTMLInputElement).value = data.hero?.title || '';
+      (document.getElementById('hero-desc') as HTMLTextAreaElement).value = data.hero?.description || '';
+      (document.getElementById('hero-target') as HTMLInputElement).value = data.hero?.target_iso || '';
+      (document.getElementById('about-title') as HTMLInputElement).value = data.about?.title || '';
+      (document.getElementById('about-desc') as HTMLTextAreaElement).value = data.about?.description || '';
+      (document.getElementById('contact-sec') as HTMLInputElement).value = data.contact?.secretariat_email || '';
+      (document.getElementById('contact-part') as HTMLInputElement).value = data.contact?.partnership_email || '';
+      (document.getElementById('contact-venue') as HTMLInputElement).value = data.contact?.venue || '';
+    } catch {
+      if (statusEl) statusEl.textContent = 'Gagal memuat data CMS dari backend.';
+    }
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusEl) return;
+    const token = (document.getElementById('cms-token') as HTMLInputElement).value.trim();
+    const payload = {
+      hero: {
+        dates: (document.getElementById('hero-dates') as HTMLInputElement).value,
+        location: (document.getElementById('hero-location') as HTMLInputElement).value,
+        title: (document.getElementById('hero-title') as HTMLInputElement).value,
+        description: (document.getElementById('hero-desc') as HTMLTextAreaElement).value,
+        target_iso: (document.getElementById('hero-target') as HTMLInputElement).value,
+      },
+      stats: currentStats,
+      about: {
+        title: (document.getElementById('about-title') as HTMLInputElement).value,
+        description: (document.getElementById('about-desc') as HTMLTextAreaElement).value,
+      },
+      contact: {
+        secretariat_email: (document.getElementById('contact-sec') as HTMLInputElement).value,
+        partnership_email: (document.getElementById('contact-part') as HTMLInputElement).value,
+        venue: (document.getElementById('contact-venue') as HTMLInputElement).value,
+      },
+    };
+
+    statusEl.textContent = 'Menyimpan...';
+    try {
+      const res = await fetch(`${apiBase}/api/v1/cms/content`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Gagal menyimpan');
+      statusEl.textContent = data.message || 'Tersimpan!';
+      statusEl.className = 'text-sm font-semibold text-emerald-700 dark:text-emerald-400';
+    } catch (err) {
+      statusEl.textContent = err instanceof Error ? err.message : 'Terjadi kesalahan.';
+      statusEl.className = 'text-sm font-semibold text-crimson dark:text-red-400';
+    }
+  });
+
+  loadCMS();
+</script>

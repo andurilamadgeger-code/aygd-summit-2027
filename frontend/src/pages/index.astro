@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ScheduleTabs from '../components/ScheduleTabs.astro';
+import RegistrationForms from '../components/RegistrationForms.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Footer from '../components/Footer.astro';
+import { CHARTER_OUTCOMES, COMMISSIONS } from '../data/eventData';
+---
+
+<BaseLayout>
+  <Navbar />
+
+  <main>
+    <HeroSection />
+
+    <!-- Tentang & Urgensi -->
+    <section id="tentang" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson dark:text-gold">Tentang Summit</span>
+          <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+            Diplomasi Pemuda ASEAN dari Kaki Gunung Rinjani
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-ink/80 dark:text-cream/80 sm:text-base">
+            Digagas oleh Pengurus Pusat KAMMI, AYGD Summit 2027 mempertemukan 200 delegasi muda dari 11 negara ASEAN di Mataram dan Geopark Rinjani. Konferensi ini memadukan diplomasi lintas batas dengan aksi konservasi nyata di lapangan.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+          <div class="rounded-2xl border border-crimson/15 bg-white p-5 dark:border-gold/15 dark:bg-white/5">
+            <h3 class="font-serif text-lg font-bold text-crimson dark:text-gold">Geowisata Berkelanjutan</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink/75 dark:text-cream/75">
+              Mendorong tata kelola destinasi geopark yang menjaga kelestarian alam sekaligus meningkatkan kesejahteraan masyarakat lokal.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-crimson/15 bg-white p-5 dark:border-gold/15 dark:bg-white/5">
+            <h3 class="font-serif text-lg font-bold text-crimson dark:text-gold">Aksi Iklim Pesisir</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink/75 dark:text-cream/75">
+              Keterlibatan langsung delegasi dalam restorasi mangrove pesisir Lombok sebagai kontribusi nyata karbon biru ASEAN.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ScheduleTabs />
+
+    <!-- 5 Komisi Tematik -->
+    <section id="komisi" class="bg-white/60 py-16 dark:bg-white/[0.02] sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-10 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson dark:text-gold">Sidang Komisi</span>
+          <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+            5 Komisi Tematik
+          </h2>
+          <p class="mt-3 text-sm text-ink/75 dark:text-cream/75 sm:text-base">
+            Setiap delegasi akan bergabung dalam salah satu komisi untuk merumuskan rekomendasi kebijakan dan rancangan proyek lintas negara.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {COMMISSIONS.map((c) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-white p-6 shadow-sm dark:border-cream/10 dark:bg-white/5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-crimson dark:text-gold">{c.code}</span>
+                <h3 class="mt-2 font-serif text-xl font-bold leading-snug">{c.title}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink/75 dark:text-cream/75">{c.focus}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-ink/10 dark:border-cream/10">
+                {c.sdgs.map((sdg) => (
+                  <span class="rounded-md bg-crimson/10 px-2.5 py-0.5 text-xs font-semibold text-crimson dark:bg-gold/15 dark:text-gold">
+                    {sdg}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Lombok Youth Charter -->
+    <section id="lombok-charter" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="rounded-3xl bg-gradient-to-br from-crimson-dark via-crimson to-[#181211] p-8 text-cream sm:p-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold">Luaran Utama</span>
+        <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          Lombok Youth Charter &amp; Jejaring Kolaborasi
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-cream/85 sm:text-base">
+          Konferensi ini menghasilkan tiga luaran strategis serta lima rancangan proyek kolaboratif lintas negara ASEAN.
+        </p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {CHARTER_OUTCOMES.map((out) => (
+            <div class="rounded-2xl border border-gold/25 bg-black/25 p-5 backdrop-blur-sm">
+              <h3 class="font-serif text-xl font-bold text-gold">{out.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-cream/85">{out.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <RegistrationForms />
+    <FaqAccordion />
+  </main>
+
+  <Footer />
+</BaseLayout>
